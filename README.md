@@ -1,5 +1,41 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## TradingView Pine Script Indicator
+
+This repository includes a professional **TradingView Pine Script indicator** for detecting the "no close sweep + rejection" trading strategy across multiple timeframes.
+
+### Quick Access
+
+📁 **Location**: `/pine-scripts/` directory
+
+📄 **Files**:
+- `no_close_sweep_rejection.pine` - Main indicator code (copy/paste into TradingView)
+- `README.md` - Complete documentation and usage guide
+- `TESTING_GUIDE.md` - Detailed testing instructions for all markets
+- `QUICK_REFERENCE.md` - Quick reference and cheat sheets
+
+### Features
+
+- ✅ **Multi-timeframe analysis** (3m, 5m, 15m - customizable)
+- ✅ **Universal compatibility** (Forex, commodities, crypto, stocks, indices)
+- ✅ **Smart alerts** (trigger only on candle close, no false signals)
+- ✅ **Visual indicators** (labels, target lines, info table)
+- ✅ **No repainting** (signals are final and don't change)
+- ✅ **Pine Script v5** (latest TradingView version)
+
+### Quick Start
+
+1. Open TradingView Pine Editor (Alt+E)
+2. Copy code from `/pine-scripts/no_close_sweep_rejection.pine`
+3. Paste into Pine Editor and save
+4. Add to chart and configure alerts
+
+**Full documentation**: See `/pine-scripts/README.md` for complete setup instructions, strategy explanation, and optimization guide.
+
+---
+
+## Next.js Application
+
 ## Getting Started
 
 First, run the development server:

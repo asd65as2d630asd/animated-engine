@@ -1,0 +1,240 @@
+//@version=5
+indicator("No Close Sweep + Rejection MTF", overlay=true, max_labels_count=500, max_lines_count=500)
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// INPUT SETTINGS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Timeframes to monitor
+tf1_input = input.timeframe("3", "Timeframe 1", group="Multi-Timeframe Settings")
+tf2_input = input.timeframe("5", "Timeframe 2", group="Multi-Timeframe Settings")
+tf3_input = input.timeframe("15", "Timeframe 3", group="Multi-Timeframe Settings")
+
+// Swing detection lookback
+swing_lookback = input.int(5, "Swing High/Low Lookback", minval=2, maxval=50, group="Strategy Settings")
+
+// Visual settings
+show_tf1 = input.bool(true, "Show Timeframe 1 Signals", group="Display Settings")
+show_tf2 = input.bool(true, "Show Timeframe 2 Signals", group="Display Settings")
+show_tf3 = input.bool(true, "Show Timeframe 3 Signals", group="Display Settings")
+show_targets = input.bool(true, "Show Target Lines", group="Display Settings")
+
+// Colors
+color_short = input.color(color.new(color.red, 0), "Short Signal Color", group="Display Settings")
+color_long = input.color(color.new(color.green, 0), "Long Signal Color", group="Display Settings")
+color_target = input.color(color.new(color.blue, 50), "Target Line Color", group="Display Settings")
+
+// Alert settings
+enable_alerts = input.bool(true, "Enable Alerts", group="Alert Settings")
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// HELPER FUNCTIONS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Detect swing high
+f_swing_high(length) =>
+    highest_high = ta.highest(high, length)
+    is_swing_high = high[length] == highest_high
+    [is_swing_high, high[length]]
+
+// Detect swing low
+f_swing_low(length) =>
+    lowest_low = ta.lowest(low, length)
+    is_swing_low = low[length] == lowest_low
+    [is_swing_low, low[length]]
+
+// Check if candle is bearish
+f_is_bearish() =>
+    close < open
+
+// Check if candle is bullish
+f_is_bullish() =>
+    close > open
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// STRATEGY DETECTION FUNCTION
+// ═══════════════════════════════════════════════════════════════════════════════
+
+f_detect_setup() =>
+    // Initialize return values
+    var float short_entry = na
+    var float short_target = na
+    var float long_entry = na
+    var float long_target = na
+    short_signal = false
+    long_signal = false
+    
+    // Find the most recent swing high and swing low
+    var float last_swing_high = na
+    var float last_swing_low = na
+    var float swing_low_before_high = na
+    var float swing_high_before_low = na
+    
+    // Update swing high
+    [is_sh, sh_price] = f_swing_high(swing_lookback)
+    if is_sh
+        swing_low_before_high := last_swing_low
+        last_swing_high := sh_price
+    
+    // Update swing low
+    [is_sl, sl_price] = f_swing_low(swing_lookback)
+    if is_sl
+        swing_high_before_low := last_swing_high
+        last_swing_low := sl_price
+    
+    // SHORT SETUP DETECTION
+    // 1. Previous candle: wicked above last swing high but closed below it
+    // 2. Current candle: any bearish candle (rejection)
+    if not na(last_swing_high) and not na(swing_low_before_high)
+        prev_wicked_above = high[1] > last_swing_high
+        prev_closed_below = close[1] < last_swing_high
+        current_bearish = f_is_bearish()
+        
+        if prev_wicked_above and prev_closed_below and current_bearish
+            short_signal := true
+            short_entry := close
+            short_target := swing_low_before_high
+    
+    // LONG SETUP DETECTION
+    // 1. Previous candle: wicked below last swing low but closed above it
+    // 2. Current candle: any bullish candle (rejection)
+    if not na(last_swing_low) and not na(swing_high_before_low)
+        prev_wicked_below = low[1] < last_swing_low
+        prev_closed_above = close[1] > last_swing_low
+        current_bullish = f_is_bullish()
+        
+        if prev_wicked_below and prev_closed_above and current_bullish
+            long_signal := true
+            long_entry := close
+            long_target := swing_high_before_low
+    
+    [short_signal, short_entry, short_target, long_signal, long_entry, long_target]
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// MULTI-TIMEFRAME DETECTION
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Function to get MTF data
+f_get_mtf_data(tf) =>
+    [short_sig, short_ent, short_tgt, long_sig, long_ent, long_tgt] = request.security(syminfo.tickerid, tf, f_detect_setup(), lookahead=barmerge.lookahead_off)
+    [short_sig, short_ent, short_tgt, long_sig, long_ent, long_tgt]
+
+// Get signals from all timeframes
+[short_sig_tf1, short_entry_tf1, short_target_tf1, long_sig_tf1, long_entry_tf1, long_target_tf1] = f_get_mtf_data(tf1_input)
+[short_sig_tf2, short_entry_tf2, short_target_tf2, long_sig_tf2, long_entry_tf2, long_target_tf2] = f_get_mtf_data(tf2_input)
+[short_sig_tf3, short_entry_tf3, short_target_tf3, long_sig_tf3, long_entry_tf3, long_target_tf3] = f_get_mtf_data(tf3_input)
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// VISUAL PLOTTING
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Plot signals for Timeframe 1
+if show_tf1 and short_sig_tf1
+    label.new(bar_index, high, text="SHORT\n" + tf1_input, style=label.style_label_down, color=color_short, textcolor=color.white, size=size.small)
+    if show_targets and not na(short_target_tf1)
+        line.new(bar_index, short_target_tf1, bar_index + 10, short_target_tf1, color=color_target, width=2, style=line.style_dashed)
+        label.new(bar_index + 10, short_target_tf1, text="T: " + str.tostring(short_target_tf1, format.mintick), style=label.style_label_left, color=color_target, textcolor=color.white, size=size.tiny)
+
+if show_tf1 and long_sig_tf1
+    label.new(bar_index, low, text="LONG\n" + tf1_input, style=label.style_label_up, color=color_long, textcolor=color.white, size=size.small)
+    if show_targets and not na(long_target_tf1)
+        line.new(bar_index, long_target_tf1, bar_index + 10, long_target_tf1, color=color_target, width=2, style=line.style_dashed)
+        label.new(bar_index + 10, long_target_tf1, text="T: " + str.tostring(long_target_tf1, format.mintick), style=label.style_label_left, color=color_target, textcolor=color.white, size=size.tiny)
+
+// Plot signals for Timeframe 2
+if show_tf2 and short_sig_tf2
+    label.new(bar_index, high, text="SHORT\n" + tf2_input, style=label.style_label_down, color=color.new(color_short, 30), textcolor=color.white, size=size.small)
+    if show_targets and not na(short_target_tf2)
+        line.new(bar_index, short_target_tf2, bar_index + 10, short_target_tf2, color=color_target, width=2, style=line.style_dashed)
+        label.new(bar_index + 10, short_target_tf2, text="T: " + str.tostring(short_target_tf2, format.mintick), style=label.style_label_left, color=color_target, textcolor=color.white, size=size.tiny)
+
+if show_tf2 and long_sig_tf2
+    label.new(bar_index, low, text="LONG\n" + tf2_input, style=label.style_label_up, color=color.new(color_long, 30), textcolor=color.white, size=size.small)
+    if show_targets and not na(long_target_tf2)
+        line.new(bar_index, long_target_tf2, bar_index + 10, long_target_tf2, color=color_target, width=2, style=line.style_dashed)
+        label.new(bar_index + 10, long_target_tf2, text="T: " + str.tostring(long_target_tf2, format.mintick), style=label.style_label_left, color=color_target, textcolor=color.white, size=size.tiny)
+
+// Plot signals for Timeframe 3
+if show_tf3 and short_sig_tf3
+    label.new(bar_index, high, text="SHORT\n" + tf3_input, style=label.style_label_down, color=color.new(color_short, 60), textcolor=color.white, size=size.small)
+    if show_targets and not na(short_target_tf3)
+        line.new(bar_index, short_target_tf3, bar_index + 10, short_target_tf3, color=color_target, width=2, style=line.style_dashed)
+        label.new(bar_index + 10, short_target_tf3, text="T: " + str.tostring(short_target_tf3, format.mintick), style=label.style_label_left, color=color_target, textcolor=color.white, size=size.tiny)
+
+if show_tf3 and long_sig_tf3
+    label.new(bar_index, low, text="LONG\n" + tf3_input, style=label.style_label_up, color=color.new(color_long, 60), textcolor=color.white, size=size.small)
+    if show_targets and not na(long_target_tf3)
+        line.new(bar_index, long_target_tf3, bar_index + 10, long_target_tf3, color=color_target, width=2, style=line.style_dashed)
+        label.new(bar_index + 10, long_target_tf3, text="T: " + str.tostring(long_target_tf3, format.mintick), style=label.style_label_left, color=color_target, textcolor=color.white, size=size.tiny)
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// BACKGROUND HIGHLIGHTING
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Highlight background when signal is detected
+bgcolor(short_sig_tf1 or short_sig_tf2 or short_sig_tf3 ? color.new(color.red, 95) : na)
+bgcolor(long_sig_tf1 or long_sig_tf2 or long_sig_tf3 ? color.new(color.green, 95) : na)
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// ALERTS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Short alerts
+if enable_alerts and short_sig_tf1
+    alert("SHORT signal detected on " + tf1_input + " timeframe at " + str.tostring(short_entry_tf1, format.mintick) + ". Target: " + str.tostring(short_target_tf1, format.mintick), alert.freq_once_per_bar_close)
+
+if enable_alerts and short_sig_tf2
+    alert("SHORT signal detected on " + tf2_input + " timeframe at " + str.tostring(short_entry_tf2, format.mintick) + ". Target: " + str.tostring(short_target_tf2, format.mintick), alert.freq_once_per_bar_close)
+
+if enable_alerts and short_sig_tf3
+    alert("SHORT signal detected on " + tf3_input + " timeframe at " + str.tostring(short_entry_tf3, format.mintick) + ". Target: " + str.tostring(short_target_tf3, format.mintick), alert.freq_once_per_bar_close)
+
+// Long alerts
+if enable_alerts and long_sig_tf1
+    alert("LONG signal detected on " + tf1_input + " timeframe at " + str.tostring(long_entry_tf1, format.mintick) + ". Target: " + str.tostring(long_target_tf1, format.mintick), alert.freq_once_per_bar_close)
+
+if enable_alerts and long_sig_tf2
+    alert("LONG signal detected on " + tf2_input + " timeframe at " + str.tostring(long_entry_tf2, format.mintick) + ". Target: " + str.tostring(long_target_tf2, format.mintick), alert.freq_once_per_bar_close)
+
+if enable_alerts and long_sig_tf3
+    alert("LONG signal detected on " + tf3_input + " timeframe at " + str.tostring(long_entry_tf3, format.mintick) + ". Target: " + str.tostring(long_target_tf3, format.mintick), alert.freq_once_per_bar_close)
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// TABLE DISPLAY - Show active signals
+// ═══════════════════════════════════════════════════════════════════════════════
+
+var table info_table = table.new(position.top_right, 3, 5, bgcolor=color.new(color.black, 80), border_width=2)
+
+if barstate.islast
+    // Header
+    table.cell(info_table, 0, 0, "Timeframe", text_color=color.white, bgcolor=color.new(color.gray, 50))
+    table.cell(info_table, 1, 0, "Signal", text_color=color.white, bgcolor=color.new(color.gray, 50))
+    table.cell(info_table, 2, 0, "Target", text_color=color.white, bgcolor=color.new(color.gray, 50))
+    
+    // TF1
+    tf1_signal = short_sig_tf1 ? "SHORT" : long_sig_tf1 ? "LONG" : "-"
+    tf1_target = short_sig_tf1 ? str.tostring(short_target_tf1, format.mintick) : long_sig_tf1 ? str.tostring(long_target_tf1, format.mintick) : "-"
+    tf1_color = short_sig_tf1 ? color.new(color.red, 50) : long_sig_tf1 ? color.new(color.green, 50) : color.new(color.gray, 70)
+    table.cell(info_table, 0, 1, tf1_input, text_color=color.white, bgcolor=color.new(color.gray, 70))
+    table.cell(info_table, 1, 1, tf1_signal, text_color=color.white, bgcolor=tf1_color)
+    table.cell(info_table, 2, 1, tf1_target, text_color=color.white, bgcolor=color.new(color.gray, 70))
+    
+    // TF2
+    tf2_signal = short_sig_tf2 ? "SHORT" : long_sig_tf2 ? "LONG" : "-"
+    tf2_target = short_sig_tf2 ? str.tostring(short_target_tf2, format.mintick) : long_sig_tf2 ? str.tostring(long_target_tf2, format.mintick) : "-"
+    tf2_color = short_sig_tf2 ? color.new(color.red, 50) : long_sig_tf2 ? color.new(color.green, 50) : color.new(color.gray, 70)
+    table.cell(info_table, 0, 2, tf2_input, text_color=color.white, bgcolor=color.new(color.gray, 70))
+    table.cell(info_table, 1, 2, tf2_signal, text_color=color.white, bgcolor=tf2_color)
+    table.cell(info_table, 2, 2, tf2_target, text_color=color.white, bgcolor=color.new(color.gray, 70))
+    
+    // TF3
+    tf3_signal = short_sig_tf3 ? "SHORT" : long_sig_tf3 ? "LONG" : "-"
+    tf3_target = short_sig_tf3 ? str.tostring(short_target_tf3, format.mintick) : long_sig_tf3 ? str.tostring(long_target_tf3, format.mintick) : "-"
+    tf3_color = short_sig_tf3 ? color.new(color.red, 50) : long_sig_tf3 ? color.new(color.green, 50) : color.new(color.gray, 70)
+    table.cell(info_table, 0, 3, tf3_input, text_color=color.white, bgcolor=color.new(color.gray, 70))
+    table.cell(info_table, 1, 3, tf3_signal, text_color=color.white, bgcolor=tf3_color)
+    table.cell(info_table, 2, 3, tf3_target, text_color=color.white, bgcolor=color.new(color.gray, 70))
+
+// Plot invisible lines for debugging/verification
+plot(short_sig_tf1 or short_sig_tf2 or short_sig_tf3 ? 1 : 0, title="Short Signal Detected", display=display.none)
+plot(long_sig_tf1 or long_sig_tf2 or long_sig_tf3 ? 1 : 0, title="Long Signal Detected", display=display.none)
