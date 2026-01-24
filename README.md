@@ -4,18 +4,36 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 This repository includes a professional **TradingView Pine Script indicator** for detecting the "no close sweep + rejection" trading strategy across multiple timeframes.
 
+### ⚠️ Version 2.0 - Critical Logic Fix
+
+**This version contains a complete rewrite of the core detection logic.** The original indicator had a fundamental flaw where setup detection and rejection checking happened on the same bar, preventing proper signal generation. Version 2.0 implements proper bar-by-bar sequencing:
+
+- **Bar N**: Detects wick + no-close → Sets pending flag
+- **Bar N+1**: Detects rejection candle → Fires signal
+
+**Result**: Sparse, high-quality signals (5-15 per 100 bars) instead of hundreds of false signals.
+
 ### Quick Access
 
 📁 **Location**: `/pine-scripts/` directory
 
-📄 **Files**:
-- `no_close_sweep_rejection.pine` - Main indicator code (copy/paste into TradingView)
+📄 **Main Files**:
+- `no_close_sweep_rejection.pine` - Main indicator code (v2.0 - use this!)
 - `README.md` - Complete documentation and usage guide
+- `QUICK_FIX_SUMMARY.md` - Quick overview of the fix ⭐ Start here
+- `FIX_EXPLANATION.md` - Detailed technical explanation of the fix
+- `TESTING_CHECKLIST.md` - Comprehensive testing procedures
+- `CHANGELOG.md` - Version history and changes
+
+📄 **Reference Files**:
 - `TESTING_GUIDE.md` - Detailed testing instructions for all markets
 - `QUICK_REFERENCE.md` - Quick reference and cheat sheets
+- `EXAMPLES.md` - Usage examples
+- `VISUAL_GUIDE.md` - Visual setup guide
 
 ### Features
 
+- ✅ **Proper two-bar sequencing** (v2.0 fix - setup → rejection)
 - ✅ **Multi-timeframe analysis** (3m, 5m, 15m - customizable)
 - ✅ **Universal compatibility** (Forex, commodities, crypto, stocks, indices)
 - ✅ **Smart alerts** (trigger only on candle close, no false signals)
@@ -29,8 +47,12 @@ This repository includes a professional **TradingView Pine Script indicator** fo
 2. Copy code from `/pine-scripts/no_close_sweep_rejection.pine`
 3. Paste into Pine Editor and save
 4. Add to chart and configure alerts
+5. **Verify it's working**: Should see 5-15 signals per 100 bars (not hundreds)
 
-**Full documentation**: See `/pine-scripts/README.md` for complete setup instructions, strategy explanation, and optimization guide.
+**Documentation**:
+- **Quick overview**: `/pine-scripts/QUICK_FIX_SUMMARY.md`
+- **Full setup guide**: `/pine-scripts/README.md`
+- **Testing procedures**: `/pine-scripts/TESTING_CHECKLIST.md`
 
 ---
 

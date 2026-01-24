@@ -1,5 +1,5 @@
 //@version=5
-indicator("No Close Sweep + Rejection MTF [FIXED]", overlay=true, max_labels_count=500, max_lines_count=500)
+indicator("No Close Sweep + Rejection MTF [PROPER SEQUENCING]", overlay=true, max_labels_count=500, max_lines_count=500)
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // INPUT SETTINGS
@@ -52,20 +52,26 @@ f_is_bullish() =>
     close > open
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// STRATEGY DETECTION FUNCTION
-// ═════════════════════════════════════════════════════════════════════════════════
-// CRITICAL FIX: This function now enforces that rejection candles must be the
-// IMMEDIATE next candle after no-close setups, eliminating false positives.
+// STRATEGY DETECTION FUNCTION - PROPER BAR-BY-BAR LOGIC
+// ═══════════════════════════════════════════════════════════════════════════════
+// This implements proper two-bar sequencing:
 //
-// BEFORE: Any bearish/bullish candle after a wick would trigger (80% false positives)
-// AFTER: Only the immediate next candle after no-close setup can trigger
+// BAR N (Setup Bar):
+//   - Detects wick above/below swing high/low
+//   - Checks if it closes below/above that level (no-close)
+//   - If YES: Sets pending flag for next bar
+//   - If NO: Does nothing
 //
-// Logic Sequence:
-// 1. Detect no-close setup (wick through level, close back)
-// 2. Flag it as valid setup 
-// 3. Check ONLY next candle for rejection
-// 4. Reset if no immediate rejection occurs
-// ═════════════════════════════════════════════════════════════════════════════════
+// BAR N+1 (Rejection Bar):
+//   - First checks if there's a pending setup from previous bar
+//   - If pending AND current bar is bearish/bullish: SIGNAL
+//   - Then checks for new setups on current bar
+//   - Resets pending flag if no signal occurred
+//
+// This ensures signals only fire when:
+// 1. Bar N has wick + no-close (setup detected, flag set)
+// 2. Bar N+1 is rejection candle (bearish for short, bullish for long)
+// ═══════════════════════════════════════════════════════════════════════════════
 
 f_detect_setup() =>
     // Initialize return values
@@ -76,11 +82,15 @@ f_detect_setup() =>
     short_signal = false
     long_signal = false
     
-    // Track no-close setups to ensure rejection is immediate next candle
-    var bool no_close_short_setup = false
-    var bool no_close_long_setup = false
+    // Persistent flags for pending setups (carry forward from previous bar)
+    var bool pending_short_setup = false
+    var bool pending_long_setup = false
     
-    // Find the most recent swing high and swing low
+    // Store target levels associated with pending setups
+    var float pending_short_target = na
+    var float pending_long_target = na
+    
+    // Track swing highs and lows
     var float last_swing_high = na
     var float last_swing_low = na
     var float swing_low_before_high = na
@@ -98,42 +108,51 @@ f_detect_setup() =>
         swing_high_before_low := last_swing_high
         last_swing_low := sl_price
     
-    // Check for no-close setups (but don't signal yet - wait for immediate rejection)
-    if not na(last_swing_high) and not na(swing_low_before_high)
-        prev_wicked_above = high[1] > last_swing_high
-        prev_closed_below = close[1] < last_swing_high
-        
-        if prev_wicked_above and prev_closed_below
-            no_close_short_setup := true
-        else
-            no_close_short_setup := false
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STEP 1: Check if CURRENT bar (bar[0]) is a rejection candle
+    // This checks flags that were set on the PREVIOUS bar
+    // ═══════════════════════════════════════════════════════════════════════════
     
-    if not na(last_swing_low) and not na(swing_high_before_low)
-        prev_wicked_below = low[1] < last_swing_low
-        prev_closed_above = close[1] > last_swing_low
-        
-        if prev_wicked_below and prev_closed_above
-            no_close_long_setup := true
-        else
-            no_close_long_setup := false
-    
-    // SHORT SETUP DETECTION - Signal ONLY on immediate rejection after no-close
-    // 1. Must have had no-close setup on previous candle (bar[1])
-    // 2. Current candle (bar[0]) must be bearish
-    if no_close_short_setup and f_is_bearish()
+    // SHORT SIGNAL: Bearish rejection after pending short setup
+    if pending_short_setup and f_is_bearish()
         short_signal := true
         short_entry := close
-        short_target := swing_low_before_high
-        no_close_short_setup := false  // Reset after signal
+        short_target := pending_short_target
     
-    // LONG SETUP DETECTION - Signal ONLY on immediate rejection after no-close
-    // 1. Must have had no-close setup on previous candle (bar[1])
-    // 2. Current candle (bar[0]) must be bullish
-    if no_close_long_setup and f_is_bullish()
+    // LONG SIGNAL: Bullish rejection after pending long setup
+    if pending_long_setup and f_is_bullish()
         long_signal := true
         long_entry := close
-        long_target := swing_high_before_low
-        no_close_long_setup := false  // Reset after signal
+        long_target := pending_long_target
+    
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STEP 2: Reset flags and check for NEW no-close setups on CURRENT bar
+    // New setups will only trigger signals on the NEXT bar
+    // ═══════════════════════════════════════════════════════════════════════════
+    
+    // Reset pending flags (whether or not signal occurred)
+    pending_short_setup := false
+    pending_long_setup := false
+    
+    // Check for NEW no-close SHORT setup on current bar[0]
+    // Wick above swing high, close below swing high
+    if not na(last_swing_high) and not na(swing_low_before_high)
+        wicked_above = high > last_swing_high
+        closed_below = close < last_swing_high
+        
+        if wicked_above and closed_below
+            pending_short_setup := true
+            pending_short_target := swing_low_before_high
+    
+    // Check for NEW no-close LONG setup on current bar[0]
+    // Wick below swing low, close above swing low
+    if not na(last_swing_low) and not na(swing_high_before_low)
+        wicked_below = low < last_swing_low
+        closed_above = close > last_swing_low
+        
+        if wicked_below and closed_above
+            pending_long_setup := true
+            pending_long_target := swing_high_before_low
     
     [short_signal, short_entry, short_target, long_signal, long_entry, long_target]
 

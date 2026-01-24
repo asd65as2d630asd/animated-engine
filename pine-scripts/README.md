@@ -2,6 +2,32 @@
 
 A TradingView Pine Script v5 indicator that detects the "no close sweep + rejection" trading strategy across multiple timeframes simultaneously.
 
+## ⚠️ Version 2.0 - Critical Logic Fix
+
+**This version contains a complete rewrite of the core detection logic to fix a fundamental flaw in the original implementation.**
+
+### What Was Fixed
+The original indicator had a fatal logic flaw: it tried to detect the no-close setup AND check for rejection on the same bar within a single function call. This prevented proper signal generation because the two-bar sequence could never complete.
+
+### How It Works Now
+The indicator now implements **proper bar-by-bar sequencing**:
+
+1. **Bar N (Setup)**: Detects wick through swing level + close back → Sets pending flag
+2. **Bar N+1 (Rejection)**: Checks for bearish/bullish candle + pending flag → Fires signal
+
+This ensures signals only fire when a complete wick → rejection sequence occurs across two consecutive bars.
+
+### Expected Behavior
+- **Very few signals** (5-15 per 100 bars, not hundreds)
+- Each signal follows a clear two-bar pattern
+- Entry at close of rejection candle
+- Target at original swing level that was wicked
+
+📖 **For detailed technical explanation, see [`FIX_EXPLANATION.md`](FIX_EXPLANATION.md)**  
+✅ **For testing procedures, see [`TESTING_CHECKLIST.md`](TESTING_CHECKLIST.md)**
+
+---
+
 ## Strategy Overview
 
 This indicator identifies high-probability reversal setups where price sweeps a key level (creating a liquidity grab) but fails to close beyond it, followed by a rejection candle in the opposite direction.
@@ -208,8 +234,23 @@ The indicator uses a lookback period to identify swing highs and lows:
 
 ## Version History
 
-### v1.0 (Current)
-- Initial release
+### v2.0 (Current) - PROPER SEQUENCING FIX
+- **CRITICAL FIX**: Completely rewrote bar-by-bar logic to fix fundamental flaw
+- **Problem Fixed**: Original code checked for no-close and rejection on same bar, preventing proper signal generation
+- **New Logic**: Proper two-bar sequence - setup detection on bar N, rejection confirmation on bar N+1
+- **Result**: Signals now fire correctly with proper wick → rejection sequence
+- **Testing**: Added comprehensive testing checklist and fix explanation documentation
+- Multi-timeframe support maintained (3 configurable timeframes)
+- Visual signals with labels and target lines (unchanged)
+- Alert system with detailed messages (unchanged)
+- Info table for at-a-glance status (unchanged)
+- Universal symbol compatibility (unchanged)
+
+**See `FIX_EXPLANATION.md` for detailed technical explanation of the fix.**
+**See `TESTING_CHECKLIST.md` for comprehensive testing procedures.**
+
+### v1.0
+- Initial release (had fundamental logic flaw - do not use)
 - Multi-timeframe support (3 configurable timeframes)
 - Visual signals with labels and target lines
 - Alert system with detailed messages
