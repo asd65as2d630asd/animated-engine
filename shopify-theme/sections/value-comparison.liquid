@@ -1,0 +1,351 @@
+{% comment %}
+  Value comparison showing savings vs new product
+{% endcomment %}
+
+<style>
+  .value-comparison {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  }
+  
+  .value-comparison__header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto var(--spacing-2xl);
+  }
+  
+  .value-comparison__title {
+    color: #15803d;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .value-comparison__subtitle {
+    font-size: 1.125rem;
+    color: #166534;
+  }
+  
+  .comparison-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .comparison-cards {
+    display: grid;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-2xl);
+  }
+  
+  @media screen and (min-width: 750px) {
+    .comparison-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  .comparison-card {
+    background-color: white;
+    border: 2px solid transparent;
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    text-align: center;
+    position: relative;
+    transition: var(--transition-base);
+  }
+  
+  .comparison-card--new {
+    border-color: #e5e7eb;
+  }
+  
+  .comparison-card--refurbished {
+    border-color: #10b981;
+    box-shadow: var(--shadow-xl);
+    transform: scale(1.02);
+  }
+  
+  .comparison-card__badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .comparison-card--new .comparison-card__badge {
+    background-color: #f3f4f6;
+    color: #6b7280;
+  }
+  
+  .comparison-card--refurbished .comparison-card__badge {
+    background-color: #10b981;
+    color: white;
+  }
+  
+  .comparison-card__label {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .comparison-card__price {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .comparison-card--new .comparison-card__price {
+    color: #6b7280;
+  }
+  
+  .comparison-card--refurbished .comparison-card__price {
+    color: #10b981;
+  }
+  
+  .comparison-card__features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+  }
+  
+  .comparison-card__feature {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  
+  .comparison-card__feature:last-child {
+    border-bottom: none;
+  }
+  
+  .comparison-card__feature-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  
+  .comparison-card--new .comparison-card__feature-icon {
+    color: #9ca3af;
+  }
+  
+  .comparison-card--refurbished .comparison-card__feature-icon {
+    color: #10b981;
+  }
+  
+  .savings-highlight {
+    background-color: white;
+    border: 2px solid #10b981;
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-2xl);
+    text-align: center;
+  }
+  
+  .savings-highlight__icon {
+    width: 4rem;
+    height: 4rem;
+    color: #10b981;
+    margin: 0 auto var(--spacing-md);
+  }
+  
+  .savings-highlight__amount {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    color: #10b981;
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .savings-highlight__text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #166534;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .savings-highlight__subtext {
+    font-size: 1.125rem;
+    color: #6b7280;
+    margin: 0;
+  }
+  
+  .value-points {
+    display: grid;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-xl);
+  }
+  
+  @media screen and (min-width: 750px) {
+    .value-points {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  .value-point {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background-color: rgba(16, 185, 129, 0.1);
+    border-radius: var(--radius-lg);
+  }
+  
+  .value-point__icon {
+    color: #10b981;
+  }
+  
+  .value-point__text {
+    font-weight: 600;
+    color: #166534;
+    text-align: center;
+    margin: 0;
+  }
+</style>
+
+<section class="value-comparison section--large">
+  <div class="container">
+    <div class="value-comparison__header">
+      <h2 class="value-comparison__title">{{ section.settings.title }}</h2>
+      <p class="value-comparison__subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+    
+    <div class="comparison-container">
+      <div class="comparison-cards">
+        <div class="comparison-card comparison-card--new">
+          <div class="comparison-card__badge">Brand New</div>
+          <div class="comparison-card__label">Retail Price</div>
+          <div class="comparison-card__price">{{ section.settings.new_price }}</div>
+          <ul class="comparison-card__features">
+            <li class="comparison-card__feature">
+              <svg class="icon--small comparison-card__feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Factory sealed packaging</span>
+            </li>
+            <li class="comparison-card__feature">
+              <svg class="icon--small comparison-card__feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Standard manufacturer warranty</span>
+            </li>
+            <li class="comparison-card__feature">
+              <svg class="icon--small comparison-card__feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Full retail price</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="comparison-card comparison-card--refurbished">
+          <div class="comparison-card__badge">⭐ Best Value</div>
+          <div class="comparison-card__label">Refurbished Price</div>
+          <div class="comparison-card__price">{{ section.settings.refurbished_price }}</div>
+          <ul class="comparison-card__features">
+            <li class="comparison-card__feature">
+              <svg class="icon--small comparison-card__feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Professionally refurbished & certified</span>
+            </li>
+            <li class="comparison-card__feature">
+              <svg class="icon--small comparison-card__feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>1-year comprehensive warranty</span>
+            </li>
+            <li class="comparison-card__feature">
+              <svg class="icon--small comparison-card__feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Massive savings + 30-day returns</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="savings-highlight">
+        <svg class="savings-highlight__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <div class="savings-highlight__amount">{{ section.settings.savings_amount }}</div>
+        <div class="savings-highlight__text">{{ section.settings.savings_text }}</div>
+        <p class="savings-highlight__subtext">{{ section.settings.savings_subtext }}</p>
+        
+        <div class="value-points">
+          <div class="value-point">
+            <svg class="icon value-point__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <p class="value-point__text">Same Performance</p>
+          </div>
+          <div class="value-point">
+            <svg class="icon value-point__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <p class="value-point__text">Huge Savings</p>
+          </div>
+          <div class="value-point">
+            <svg class="icon value-point__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <p class="value-point__text">Eco-Friendly Choice</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Value Comparison",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Unbeatable Value, Zero Compromise"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Section subtitle",
+      "default": "Get the same professional-grade printer for nearly half the retail price"
+    },
+    {
+      "type": "text",
+      "id": "new_price",
+      "label": "New product price",
+      "default": "$449"
+    },
+    {
+      "type": "text",
+      "id": "refurbished_price",
+      "label": "Refurbished price",
+      "default": "$229"
+    },
+    {
+      "type": "text",
+      "id": "savings_amount",
+      "label": "Savings amount",
+      "default": "Save $220"
+    },
+    {
+      "type": "text",
+      "id": "savings_text",
+      "label": "Savings text",
+      "default": "That's Nearly 50% Off!"
+    },
+    {
+      "type": "textarea",
+      "id": "savings_subtext",
+      "label": "Savings subtext",
+      "default": "Why pay full price when you can get certified quality for less?"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Value Comparison"
+    }
+  ]
+}
+{% endschema %}

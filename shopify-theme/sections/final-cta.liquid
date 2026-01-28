@@ -1,0 +1,306 @@
+{% comment %}
+  Final call-to-action section
+{% endcomment %}
+
+<style>
+  .final-cta {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: white;
+  }
+  
+  .final-cta__inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .final-cta__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 0.5rem 1rem;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-lg);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .final-cta__title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    margin-bottom: var(--spacing-md);
+    color: white;
+  }
+  
+  .final-cta__subtitle {
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    margin-bottom: var(--spacing-xl);
+    color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .final-cta__price-box {
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .final-cta__price {
+    font-size: clamp(3rem, 6vw, 4rem);
+    font-weight: 800;
+    margin-bottom: var(--spacing-sm);
+    color: white;
+  }
+  
+  .final-cta__price-subtext {
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+  
+  .final-cta__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  @media screen and (min-width: 750px) {
+    .final-cta__buttons {
+      flex-direction: row;
+      justify-content: center;
+    }
+  }
+  
+  .final-cta__button {
+    min-width: 250px;
+    background-color: white;
+    color: var(--color-primary);
+    border-color: white;
+    font-size: 1.25rem;
+    padding: 1.25rem 2.5rem;
+  }
+  
+  .final-cta__button:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--color-primary-dark);
+    border-color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .final-cta__button--secondary {
+    background-color: transparent;
+    color: white;
+    border-color: white;
+  }
+  
+  .final-cta__button--secondary:hover {
+    background-color: white;
+    color: var(--color-primary);
+  }
+  
+  .final-cta__trust-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+    justify-content: center;
+    align-items: center;
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .final-cta__trust-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 0.875rem;
+  }
+  
+  .final-cta__trust-icon {
+    flex-shrink: 0;
+  }
+  
+  .stock-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 0.5rem 1rem;
+    background-color: #10b981;
+    color: white;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .stock-indicator__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: white;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+</style>
+
+<section class="final-cta section--large">
+  <div class="container">
+    <div class="final-cta__inner">
+      <div class="final-cta__badge">
+        <svg class="icon--small" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+        </svg>
+        {{ section.settings.badge_text }}
+      </div>
+      
+      {%- if section.settings.show_stock_indicator -%}
+        <div class="stock-indicator">
+          <span class="stock-indicator__dot"></span>
+          <span>{{ section.settings.stock_text }}</span>
+        </div>
+      {%- endif -%}
+      
+      <h2 class="final-cta__title">{{ section.settings.title }}</h2>
+      <p class="final-cta__subtitle">{{ section.settings.subtitle }}</p>
+      
+      <div class="final-cta__price-box">
+        <div class="final-cta__price">{{ section.settings.price }}</div>
+        <div class="final-cta__price-subtext">{{ section.settings.price_subtext }}</div>
+      </div>
+      
+      <div class="final-cta__buttons">
+        <a href="{{ section.settings.primary_button_url }}" class="button button--primary button--large final-cta__button">
+          {{ section.settings.primary_button_text }}
+        </a>
+        {%- if section.settings.show_secondary_button -%}
+          <a href="{{ section.settings.secondary_button_url }}" class="button button--secondary button--large final-cta__button final-cta__button--secondary">
+            {{ section.settings.secondary_button_text }}
+          </a>
+        {%- endif -%}
+      </div>
+      
+      <div class="final-cta__trust-items">
+        <div class="final-cta__trust-item">
+          <svg class="icon--small final-cta__trust-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+          </svg>
+          <span>1-Year Warranty</span>
+        </div>
+        <div class="final-cta__trust-item">
+          <svg class="icon--small final-cta__trust-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+          <span>30-Day Returns</span>
+        </div>
+        <div class="final-cta__trust-item">
+          <svg class="icon--small final-cta__trust-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+          <span>Fast Shipping</span>
+        </div>
+        <div class="final-cta__trust-item">
+          <svg class="icon--small final-cta__trust-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+          <span>Secure Checkout</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Final CTA",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "Limited Time Offer"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stock_indicator",
+      "label": "Show stock indicator",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stock_text",
+      "label": "Stock text",
+      "default": "In Stock - Ships Within 24 Hours"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Ready to Save $220 on Your New Printer?"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Get certified refurbished quality with a 1-year warranty and 30-day money-back guarantee"
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "Price",
+      "default": "$229.99"
+    },
+    {
+      "type": "text",
+      "id": "price_subtext",
+      "label": "Price subtext",
+      "default": "Save $220 vs. retail price • Free shipping over $200"
+    },
+    {
+      "type": "text",
+      "id": "primary_button_text",
+      "label": "Primary button text",
+      "default": "Add to Cart Now"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_url",
+      "label": "Primary button URL",
+      "default": "/cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_button",
+      "label": "Show secondary button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_text",
+      "label": "Secondary button text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_url",
+      "label": "Secondary button URL",
+      "default": "#product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Final CTA"
+    }
+  ]
+}
+{% endschema %}

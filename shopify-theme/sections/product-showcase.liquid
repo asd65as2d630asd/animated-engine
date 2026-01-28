@@ -1,0 +1,371 @@
+{% comment %}
+  Product showcase with image gallery and key highlights
+{% endcomment %}
+
+<style>
+  .product-showcase {
+    background-color: var(--color-background);
+  }
+  
+  .product-showcase__inner {
+    display: grid;
+    gap: var(--spacing-2xl);
+    align-items: start;
+  }
+  
+  @media screen and (min-width: 990px) {
+    .product-showcase__inner {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  .gallery {
+    position: sticky;
+    top: calc(var(--spacing-xl) + 80px);
+  }
+  
+  .gallery__main {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .gallery__main-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  .gallery__thumbnails {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: var(--spacing-sm);
+  }
+  
+  .gallery__thumbnail {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 2px solid var(--color-border);
+    cursor: pointer;
+    transition: var(--transition-base);
+    background-color: var(--color-surface);
+  }
+  
+  .gallery__thumbnail:hover,
+  .gallery__thumbnail.active {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .gallery__thumbnail-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  .product-info__title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .product-info__description {
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-xl);
+    line-height: 1.7;
+  }
+  
+  .product-highlights {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .product-highlights__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .product-highlights__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .product-highlights__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .product-highlights__item:last-child {
+    border-bottom: none;
+  }
+  
+  .product-highlights__icon {
+    flex-shrink: 0;
+    color: var(--color-success);
+    margin-top: 2px;
+  }
+  
+  .product-highlights__text {
+    flex: 1;
+  }
+  
+  .product-highlights__label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  
+  .product-highlights__value {
+    color: var(--color-text-light);
+  }
+</style>
+
+<section id="product" class="product-showcase section">
+  <div class="container">
+    <div class="product-showcase__inner">
+      <image-gallery class="gallery">
+        <div class="gallery__main">
+          {%- if section.settings.image_1 != blank -%}
+            <img
+              class="gallery__main-image"
+              src="{{ section.settings.image_1 | img_url: '800x' }}"
+              alt="{{ section.settings.product_title }}"
+              loading="lazy"
+            >
+          {%- else -%}
+            <div style="padding-bottom: 100%; background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);"></div>
+          {%- endif -%}
+        </div>
+        
+        <div class="gallery__thumbnails">
+          {%- if section.settings.image_1 != blank -%}
+            <button class="gallery__thumbnail active" data-image="{{ section.settings.image_1 | img_url: '800x' }}" aria-label="View image 1">
+              <img
+                class="gallery__thumbnail-image"
+                src="{{ section.settings.image_1 | img_url: '150x' }}"
+                alt="Product view 1"
+                loading="lazy"
+              >
+            </button>
+          {%- endif -%}
+          
+          {%- if section.settings.image_2 != blank -%}
+            <button class="gallery__thumbnail" data-image="{{ section.settings.image_2 | img_url: '800x' }}" aria-label="View image 2">
+              <img
+                class="gallery__thumbnail-image"
+                src="{{ section.settings.image_2 | img_url: '150x' }}"
+                alt="Product view 2"
+                loading="lazy"
+              >
+            </button>
+          {%- endif -%}
+          
+          {%- if section.settings.image_3 != blank -%}
+            <button class="gallery__thumbnail" data-image="{{ section.settings.image_3 | img_url: '800x' }}" aria-label="View image 3">
+              <img
+                class="gallery__thumbnail-image"
+                src="{{ section.settings.image_3 | img_url: '150x' }}"
+                alt="Product view 3"
+                loading="lazy"
+              >
+            </button>
+          {%- endif -%}
+          
+          {%- if section.settings.image_4 != blank -%}
+            <button class="gallery__thumbnail" data-image="{{ section.settings.image_4 | img_url: '800x' }}" aria-label="View image 4">
+              <img
+                class="gallery__thumbnail-image"
+                src="{{ section.settings.image_4 | img_url: '150x' }}"
+                alt="Product view 4"
+                loading="lazy"
+              >
+            </button>
+          {%- endif -%}
+        </div>
+      </image-gallery>
+      
+      <div class="product-info">
+        <h2 class="product-info__title">{{ section.settings.product_title }}</h2>
+        <p class="product-info__description">{{ section.settings.product_description }}</p>
+        
+        <div class="product-highlights">
+          <h3 class="product-highlights__title">Key Highlights</h3>
+          <ul class="product-highlights__list">
+            <li class="product-highlights__item">
+              <svg class="icon product-highlights__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <div class="product-highlights__text">
+                <span class="product-highlights__label">{{ section.settings.highlight_1_label }}</span>
+                <span class="product-highlights__value">{{ section.settings.highlight_1_value }}</span>
+              </div>
+            </li>
+            
+            <li class="product-highlights__item">
+              <svg class="icon product-highlights__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <div class="product-highlights__text">
+                <span class="product-highlights__label">{{ section.settings.highlight_2_label }}</span>
+                <span class="product-highlights__value">{{ section.settings.highlight_2_value }}</span>
+              </div>
+            </li>
+            
+            <li class="product-highlights__item">
+              <svg class="icon product-highlights__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <div class="product-highlights__text">
+                <span class="product-highlights__label">{{ section.settings.highlight_3_label }}</span>
+                <span class="product-highlights__value">{{ section.settings.highlight_3_value }}</span>
+              </div>
+            </li>
+            
+            <li class="product-highlights__item">
+              <svg class="icon product-highlights__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <div class="product-highlights__text">
+                <span class="product-highlights__label">{{ section.settings.highlight_4_label }}</span>
+                <span class="product-highlights__value">{{ section.settings.highlight_4_value }}</span>
+              </div>
+            </li>
+            
+            <li class="product-highlights__item">
+              <svg class="icon product-highlights__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <div class="product-highlights__text">
+                <span class="product-highlights__label">{{ section.settings.highlight_5_label }}</span>
+                <span class="product-highlights__value">{{ section.settings.highlight_5_value }}</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Showcase",
+  "settings": [
+    {
+      "type": "text",
+      "id": "product_title",
+      "label": "Product title",
+      "default": "HP LaserJet Pro MFP 3301fdw Printer"
+    },
+    {
+      "type": "textarea",
+      "id": "product_description",
+      "label": "Product description",
+      "default": "This certified refurbished HP LaserJet Pro MFP 3301fdw combines professional print quality with versatile multifunction capabilities. Perfect for home offices and small businesses, it delivers fast, reliable performance with wireless connectivity and automatic duplex printing."
+    },
+    {
+      "type": "header",
+      "content": "Product Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1 (main)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image 4"
+    },
+    {
+      "type": "header",
+      "content": "Highlights"
+    },
+    {
+      "type": "text",
+      "id": "highlight_1_label",
+      "label": "Highlight 1 label",
+      "default": "Print Speed"
+    },
+    {
+      "type": "text",
+      "id": "highlight_1_value",
+      "label": "Highlight 1 value",
+      "default": "Up to 30 pages per minute"
+    },
+    {
+      "type": "text",
+      "id": "highlight_2_label",
+      "label": "Highlight 2 label",
+      "default": "Connectivity"
+    },
+    {
+      "type": "text",
+      "id": "highlight_2_value",
+      "label": "Highlight 2 value",
+      "default": "WiFi, Ethernet, USB, and mobile printing"
+    },
+    {
+      "type": "text",
+      "id": "highlight_3_label",
+      "label": "Highlight 3 label",
+      "default": "Paper Capacity"
+    },
+    {
+      "type": "text",
+      "id": "highlight_3_value",
+      "label": "Highlight 3 value",
+      "default": "250-sheet input tray + 50-sheet ADF"
+    },
+    {
+      "type": "text",
+      "id": "highlight_4_label",
+      "label": "Highlight 4 label",
+      "default": "Features"
+    },
+    {
+      "type": "text",
+      "id": "highlight_4_value",
+      "label": "Highlight 4 value",
+      "default": "Print, copy, scan, fax + automatic duplex"
+    },
+    {
+      "type": "text",
+      "id": "highlight_5_label",
+      "label": "Highlight 5 label",
+      "default": "Print Resolution"
+    },
+    {
+      "type": "text",
+      "id": "highlight_5_value",
+      "label": "Highlight 5 value",
+      "default": "Up to 1200 x 1200 dpi"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Showcase"
+    }
+  ]
+}
+{% endschema %}

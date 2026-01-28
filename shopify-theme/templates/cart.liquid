@@ -1,0 +1,224 @@
+{% comment %}
+  Shopping cart template
+{% endcomment %}
+
+<style>
+  .cart-page {
+    padding: var(--spacing-2xl) 0;
+    min-height: 60vh;
+  }
+  
+  .cart-page__title {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+  }
+  
+  .cart-page__empty {
+    text-align: center;
+    padding: var(--spacing-3xl) 0;
+  }
+  
+  .cart-page__empty-icon {
+    width: 5rem;
+    height: 5rem;
+    color: var(--color-text-light);
+    margin: 0 auto var(--spacing-md);
+  }
+  
+  .cart-page__empty-text {
+    font-size: 1.25rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .cart__items {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  
+  .cart__item {
+    display: grid;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .cart__item:last-child {
+    border-bottom: none;
+  }
+  
+  @media screen and (min-width: 750px) {
+    .cart__item {
+      grid-template-columns: 120px 1fr auto auto;
+      align-items: center;
+    }
+  }
+  
+  .cart__item-image {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+  }
+  
+  .cart__item-info h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-xs);
+  }
+  
+  .cart__item-price {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+  
+  .cart__item-remove {
+    padding: 0.5rem;
+    background-color: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition-base);
+    color: var(--color-text-light);
+  }
+  
+  .cart__item-remove:hover {
+    background-color: var(--color-error);
+    border-color: var(--color-error);
+    color: white;
+  }
+  
+  .cart__summary {
+    margin-top: var(--spacing-xl);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    max-width: 500px;
+    margin-left: auto;
+  }
+  
+  .cart__summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .cart__summary-row:last-child {
+    border-bottom: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding-top: var(--spacing-lg);
+  }
+  
+  .cart__checkout-button {
+    margin-top: var(--spacing-lg);
+  }
+</style>
+
+<div class="cart-page">
+  <div class="container">
+    <h1 class="cart-page__title">Your Cart</h1>
+    
+    {% if cart.item_count == 0 %}
+      <div class="cart-page__empty">
+        <svg class="cart-page__empty-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+        </svg>
+        <p class="cart-page__empty-text">Your cart is currently empty</p>
+        <a href="/" class="button button--primary">Continue Shopping</a>
+      </div>
+    {% else %}
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        <div class="cart__items">
+          {% for item in cart.items %}
+            <div class="cart__item">
+              <div class="cart__item-image">
+                {% if item.image %}
+                  <img
+                    src="{{ item.image | img_url: '200x' }}"
+                    alt="{{ item.image.alt | escape }}"
+                    width="120"
+                    height="120"
+                    loading="lazy"
+                  >
+                {% endif %}
+              </div>
+              
+              <div class="cart__item-info">
+                <h3>{{ item.product.title }}</h3>
+                {% if item.variant.title != 'Default Title' %}
+                  <p style="color: var(--color-text-light); font-size: 0.875rem;">{{ item.variant.title }}</p>
+                {% endif %}
+              </div>
+              
+              <div class="cart__item-price">
+                {{ item.final_line_price | money }}
+              </div>
+              
+              <quantity-input>
+                <button type="button" name="minus" aria-label="Decrease quantity">
+                  <svg class="icon--small" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
+                  </svg>
+                </button>
+                <input
+                  type="number"
+                  name="updates[]"
+                  id="updates_{{ item.key }}"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  aria-label="Quantity"
+                  style="width: 60px; text-align: center; padding: 0.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm);"
+                >
+                <button type="button" name="plus" aria-label="Increase quantity">
+                  <svg class="icon--small" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6"></path>
+                  </svg>
+                </button>
+              </quantity-input>
+              
+              <button
+                type="submit"
+                name="updates[]"
+                value="0"
+                class="cart__item-remove"
+                aria-label="Remove item"
+              >
+                <svg class="icon--small" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                </svg>
+              </button>
+            </div>
+          {% endfor %}
+        </div>
+        
+        <div class="cart__summary">
+          <div class="cart__summary-row">
+            <span>Subtotal</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <div class="cart__summary-row">
+            <span>Shipping</span>
+            <span>Calculated at checkout</span>
+          </div>
+          <div class="cart__summary-row">
+            <span>Total</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          
+          <button type="submit" name="checkout" class="button button--primary button--full cart__checkout-button">
+            Proceed to Checkout
+          </button>
+          
+          <div style="text-align: center; margin-top: var(--spacing-md);">
+            <a href="/" style="color: var(--color-text-light); font-size: 0.875rem;">Continue Shopping</a>
+          </div>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+</div>

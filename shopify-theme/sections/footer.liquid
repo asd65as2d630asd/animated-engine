@@ -1,0 +1,304 @@
+{% comment %}
+  Footer section with links, contact info, and copyright
+{% endcomment %}
+
+<style>
+  .footer {
+    background-color: var(--color-text);
+    color: white;
+    margin-top: auto;
+  }
+  
+  .footer a {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  
+  .footer a:hover {
+    color: white;
+  }
+  
+  .footer__content {
+    display: grid;
+    gap: var(--spacing-xl);
+    padding: var(--spacing-2xl) 0;
+  }
+  
+  @media screen and (min-width: 750px) {
+    .footer__content {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  .footer__section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    color: white;
+  }
+  
+  .footer__links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .footer__link-item {
+    margin-bottom: var(--spacing-xs);
+  }
+  
+  .footer__bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: var(--spacing-lg) 0;
+    text-align: center;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  
+  .footer__payment-icons {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+    margin-top: var(--spacing-md);
+  }
+  
+  .footer__payment-icon {
+    width: 2.5rem;
+    height: auto;
+    opacity: 0.7;
+    transition: var(--transition-base);
+  }
+  
+  .footer__payment-icon:hover {
+    opacity: 1;
+  }
+</style>
+
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__content">
+      <div class="footer__section">
+        <h3 class="footer__section-title">{{ section.settings.column_1_title }}</h3>
+        <div class="footer__text">
+          {{ section.settings.column_1_text }}
+        </div>
+      </div>
+      
+      <div class="footer__section">
+        <h3 class="footer__section-title">{{ section.settings.column_2_title }}</h3>
+        <ul class="footer__links">
+          {%- if section.settings.link_1_text != blank -%}
+            <li class="footer__link-item">
+              <a href="{{ section.settings.link_1_url }}">{{ section.settings.link_1_text }}</a>
+            </li>
+          {%- endif -%}
+          {%- if section.settings.link_2_text != blank -%}
+            <li class="footer__link-item">
+              <a href="{{ section.settings.link_2_url }}">{{ section.settings.link_2_text }}</a>
+            </li>
+          {%- endif -%}
+          {%- if section.settings.link_3_text != blank -%}
+            <li class="footer__link-item">
+              <a href="{{ section.settings.link_3_url }}">{{ section.settings.link_3_text }}</a>
+            </li>
+          {%- endif -%}
+          {%- if section.settings.link_4_text != blank -%}
+            <li class="footer__link-item">
+              <a href="{{ section.settings.link_4_url }}">{{ section.settings.link_4_text }}</a>
+            </li>
+          {%- endif -%}
+        </ul>
+      </div>
+      
+      <div class="footer__section">
+        <h3 class="footer__section-title">{{ section.settings.column_3_title }}</h3>
+        <ul class="footer__links">
+          {%- if section.settings.link_5_text != blank -%}
+            <li class="footer__link-item">
+              <a href="{{ section.settings.link_5_url }}">{{ section.settings.link_5_text }}</a>
+            </li>
+          {%- endif -%}
+          {%- if section.settings.link_6_text != blank -%}
+            <li class="footer__link-item">
+              <a href="{{ section.settings.link_6_url }}">{{ section.settings.link_6_text }}</a>
+            </li>
+          {%- endif -%}
+          {%- if section.settings.link_7_text != blank -%}
+            <li class="footer__link-item">
+              <a href="{{ section.settings.link_7_url }}">{{ section.settings.link_7_text }}</a>
+            </li>
+          {%- endif -%}
+          {%- if section.settings.link_8_text != blank -%}
+            <li class="footer__link-item">
+              <a href="{{ section.settings.link_8_url }}">{{ section.settings.link_8_text }}</a>
+            </li>
+          {%- endif -%}
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer__bottom">
+      {%- if section.settings.show_payment_icons -%}
+        <div class="footer__payment-icons">
+          <span>💳 Visa</span>
+          <span>💳 Mastercard</span>
+          <span>💳 PayPal</span>
+          <span>💳 Apple Pay</span>
+        </div>
+      {%- endif -%}
+      
+      <p style="margin-top: var(--spacing-md);">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Column 1"
+    },
+    {
+      "type": "text",
+      "id": "column_1_title",
+      "label": "Title",
+      "default": "About Us"
+    },
+    {
+      "type": "richtext",
+      "id": "column_1_text",
+      "label": "Text",
+      "default": "<p>We specialize in certified refurbished electronics, offering premium quality products at unbeatable prices.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Column 2"
+    },
+    {
+      "type": "text",
+      "id": "column_2_title",
+      "label": "Title",
+      "default": "Quick Links"
+    },
+    {
+      "type": "text",
+      "id": "link_1_text",
+      "label": "Link 1 text",
+      "default": "Shipping Policy"
+    },
+    {
+      "type": "url",
+      "id": "link_1_url",
+      "label": "Link 1 URL",
+      "default": "/pages/shipping-policy"
+    },
+    {
+      "type": "text",
+      "id": "link_2_text",
+      "label": "Link 2 text",
+      "default": "Return Policy"
+    },
+    {
+      "type": "url",
+      "id": "link_2_url",
+      "label": "Link 2 URL",
+      "default": "/pages/return-policy"
+    },
+    {
+      "type": "text",
+      "id": "link_3_text",
+      "label": "Link 3 text",
+      "default": "Privacy Policy"
+    },
+    {
+      "type": "url",
+      "id": "link_3_url",
+      "label": "Link 3 URL",
+      "default": "/pages/privacy-policy"
+    },
+    {
+      "type": "text",
+      "id": "link_4_text",
+      "label": "Link 4 text",
+      "default": "Terms of Service"
+    },
+    {
+      "type": "url",
+      "id": "link_4_url",
+      "label": "Link 4 URL",
+      "default": "/pages/terms-of-service"
+    },
+    {
+      "type": "header",
+      "content": "Column 3"
+    },
+    {
+      "type": "text",
+      "id": "column_3_title",
+      "label": "Title",
+      "default": "Support"
+    },
+    {
+      "type": "text",
+      "id": "link_5_text",
+      "label": "Link 5 text",
+      "default": "Contact Us"
+    },
+    {
+      "type": "url",
+      "id": "link_5_url",
+      "label": "Link 5 URL",
+      "default": "/pages/contact"
+    },
+    {
+      "type": "text",
+      "id": "link_6_text",
+      "label": "Link 6 text",
+      "default": "FAQ"
+    },
+    {
+      "type": "url",
+      "id": "link_6_url",
+      "label": "Link 6 URL",
+      "default": "#faq"
+    },
+    {
+      "type": "text",
+      "id": "link_7_text",
+      "label": "Link 7 text",
+      "default": "Warranty Information"
+    },
+    {
+      "type": "url",
+      "id": "link_7_url",
+      "label": "Link 7 URL",
+      "default": "#warranty"
+    },
+    {
+      "type": "text",
+      "id": "link_8_text",
+      "label": "Link 8 text",
+      "default": "Refurbished Process"
+    },
+    {
+      "type": "url",
+      "id": "link_8_url",
+      "label": "Link 8 URL",
+      "default": "#about"
+    },
+    {
+      "type": "header",
+      "content": "Payment Icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

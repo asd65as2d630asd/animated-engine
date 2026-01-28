@@ -1,0 +1,229 @@
+{% comment %}
+  Header section with logo, navigation, and cart
+{% endcomment %}
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    transition: transform 0.3s ease;
+  }
+  
+  .header.scroll-down {
+    transform: translateY(-100%);
+  }
+  
+  .header.scroll-up {
+    box-shadow: var(--shadow-md);
+  }
+  
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-md) 0;
+  }
+  
+  .header__logo {
+    flex-shrink: 0;
+  }
+  
+  .header__logo-link {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  
+  .header__logo-link:hover {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  
+  .header__navigation {
+    display: none;
+  }
+  
+  @media screen and (min-width: 750px) {
+    .header__navigation {
+      display: flex;
+      gap: var(--spacing-lg);
+      align-items: center;
+    }
+  }
+  
+  .header__nav-link {
+    font-weight: 500;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: var(--transition-base);
+  }
+  
+  .header__nav-link:hover {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+  
+  .header__cart {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 0.5rem 1rem;
+    background-color: transparent;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    color: var(--color-primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-base);
+    text-decoration: none;
+  }
+  
+  .header__cart:hover {
+    background-color: var(--color-primary);
+    color: white;
+    text-decoration: none;
+  }
+  
+  .cart-count-bubble {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: white;
+  }
+  
+  .header__cart:hover .cart-count-bubble {
+    background-color: white;
+    color: var(--color-primary);
+  }
+</style>
+
+<header class="header" role="banner">
+  <div class="container">
+    <div class="header__inner">
+      <div class="header__logo">
+        <a href="/" class="header__logo-link">
+          {%- if section.settings.logo != blank -%}
+            <img
+              src="{{ section.settings.logo | img_url: '200x' }}"
+              alt="{{ shop.name }}"
+              width="{{ section.settings.logo.width }}"
+              height="{{ section.settings.logo.height }}"
+              loading="eager"
+            >
+          {%- else -%}
+            {{ section.settings.logo_text | default: shop.name }}
+          {%- endif -%}
+        </a>
+      </div>
+      
+      <nav class="header__navigation" role="navigation">
+        {%- if section.settings.show_product_link -%}
+          <a href="/products/{{ section.settings.product_handle }}" class="header__nav-link">
+            Product Details
+          </a>
+        {%- endif -%}
+        
+        {%- if section.settings.show_about_link -%}
+          <a href="#about" class="header__nav-link">
+            About Refurbished
+          </a>
+        {%- endif -%}
+        
+        {%- if section.settings.show_warranty_link -%}
+          <a href="#warranty" class="header__nav-link">
+            Warranty
+          </a>
+        {%- endif -%}
+        
+        {%- if section.settings.show_faq_link -%}
+          <a href="#faq" class="header__nav-link">
+            FAQ
+          </a>
+        {%- endif -%}
+      </nav>
+      
+      <div class="header__actions">
+        <a href="{{ routes.cart_url }}" class="header__cart" id="cart-icon-bubble">
+          <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+          </svg>
+          <span>Cart</span>
+          {%- if cart.item_count > 0 -%}
+            <span class="cart-count-bubble">{{ cart.item_count }}</span>
+          {%- endif -%}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "Premium Refurbished",
+      "info": "Used if no logo image is uploaded"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_link",
+      "label": "Show product link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "product_handle",
+      "label": "Product handle",
+      "default": "hp-laserjet-pro-mfp-3301fdw",
+      "info": "The URL handle for your product"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_about_link",
+      "label": "Show about refurbished link",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_warranty_link",
+      "label": "Show warranty link",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_faq_link",
+      "label": "Show FAQ link",
+      "default": true
+    }
+  ]
+}
+{% endschema %}
