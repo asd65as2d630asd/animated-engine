@@ -1,0 +1,297 @@
+{% comment %}
+  Hero section with large product image and main CTA
+{% endcomment %}
+
+<style>
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: white;
+    overflow: hidden;
+  }
+  
+  .hero__inner {
+    display: grid;
+    gap: var(--spacing-xl);
+    align-items: center;
+    padding: var(--spacing-2xl) 0;
+  }
+  
+  @media screen and (min-width: 990px) {
+    .hero__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-3xl);
+      padding: var(--spacing-3xl) 0;
+    }
+  }
+  
+  .hero__content {
+    text-align: center;
+  }
+  
+  @media screen and (min-width: 990px) {
+    .hero__content {
+      text-align: left;
+    }
+  }
+  
+  .hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 0.5rem 1rem;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-lg);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .hero__title {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: var(--spacing-md);
+    color: white;
+  }
+  
+  .hero__subtitle {
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    line-height: 1.5;
+    margin-bottom: var(--spacing-lg);
+    color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .hero__price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-md);
+    justify-content: center;
+    margin-bottom: var(--spacing-lg);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+  }
+  
+  @media screen and (min-width: 990px) {
+    .hero__price {
+      justify-content: flex-start;
+    }
+  }
+  
+  .hero__price-current {
+    color: white;
+  }
+  
+  .hero__price-compare {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: line-through;
+  }
+  
+  .hero__cta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: center;
+  }
+  
+  @media screen and (min-width: 990px) {
+    .hero__cta {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+  
+  .hero__button {
+    background-color: white;
+    color: var(--color-primary);
+    border-color: white;
+    min-width: 200px;
+  }
+  
+  .hero__button:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--color-primary-dark);
+    border-color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .hero__trust-signals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    justify-content: center;
+    margin-top: var(--spacing-lg);
+  }
+  
+  @media screen and (min-width: 990px) {
+    .hero__trust-signals {
+      justify-content: flex-start;
+    }
+  }
+  
+  .hero__trust-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 0.875rem;
+  }
+  
+  .hero__image-wrapper {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background-color: white;
+    box-shadow: var(--shadow-xl);
+  }
+  
+  .hero__image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>
+
+<section class="hero section">
+  <div class="container">
+    <div class="hero__inner">
+      <div class="hero__content">
+        <div class="hero__badge">
+          <svg class="icon--small" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+          </svg>
+          {{ section.settings.badge_text }}
+        </div>
+        
+        <h1 class="hero__title">{{ section.settings.title }}</h1>
+        <p class="hero__subtitle">{{ section.settings.subtitle }}</p>
+        
+        <div class="hero__price">
+          <span class="hero__price-current">{{ section.settings.price }}</span>
+          {%- if section.settings.compare_price != blank -%}
+            <span class="hero__price-compare">{{ section.settings.compare_price }}</span>
+          {%- endif -%}
+        </div>
+        
+        <div class="hero__cta">
+          <a href="{{ section.settings.cta_url }}" class="button button--primary button--large hero__button">
+            {{ section.settings.cta_text }}
+          </a>
+        </div>
+        
+        <div class="hero__trust-signals">
+          <div class="hero__trust-item">
+            <svg class="icon--small" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+            </svg>
+            <span>{{ section.settings.trust_1 }}</span>
+          </div>
+          <div class="hero__trust-item">
+            <svg class="icon--small" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>{{ section.settings.trust_2 }}</span>
+          </div>
+          <div class="hero__trust-item">
+            <svg class="icon--small" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>{{ section.settings.trust_3 }}</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero__image-wrapper">
+        {%- if section.settings.hero_image != blank -%}
+          <img
+            class="hero__image"
+            src="{{ section.settings.hero_image | img_url: '800x' }}"
+            alt="{{ section.settings.title }}"
+            loading="eager"
+            width="800"
+            height="600"
+          >
+        {%- else -%}
+          <div style="padding: 60% 0; background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);"></div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "Certified Refurbished • 1-Year Warranty"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "HP LaserJet Pro MFP 3301fdw"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Professional all-in-one laser printer with wireless connectivity, automatic document feeder, and fast print speeds."
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "Price",
+      "default": "$229.99"
+    },
+    {
+      "type": "text",
+      "id": "compare_price",
+      "label": "Compare at price",
+      "default": "$449.99"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA button text",
+      "default": "Add to Cart"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA button URL",
+      "default": "#product"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "trust_1",
+      "label": "Trust signal 1",
+      "default": "1-Year Warranty"
+    },
+    {
+      "type": "text",
+      "id": "trust_2",
+      "label": "Trust signal 2",
+      "default": "30-Day Returns"
+    },
+    {
+      "type": "text",
+      "id": "trust_3",
+      "label": "Trust signal 3",
+      "default": "Fast Shipping"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Section"
+    }
+  ]
+}
+{% endschema %}

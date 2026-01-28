@@ -1,0 +1,52 @@
+{% comment %}
+  404 Error page
+{% endcomment %}
+
+<style>
+  .error-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    text-align: center;
+    padding: var(--spacing-3xl) 0;
+  }
+  
+  .error-page__content {
+    max-width: 600px;
+  }
+  
+  .error-page__code {
+    font-size: 8rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    line-height: 1;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .error-page__title {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .error-page__text {
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-xl);
+  }
+</style>
+
+<div class="error-page">
+  <div class="container">
+    <div class="error-page__content">
+      <div class="error-page__code">404</div>
+      <h1 class="error-page__title">Page Not Found</h1>
+      <p class="error-page__text">
+        The page you're looking for doesn't exist or has been moved.
+      </p>
+      <a href="/" class="button button--primary button--large">
+        Return to Homepage
+      </a>
+    </div>
+  </div>
+</div>

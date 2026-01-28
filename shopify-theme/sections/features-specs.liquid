@@ -1,0 +1,339 @@
+{% comment %}
+  Detailed features and specifications section
+{% endcomment %}
+
+<style>
+  .features-specs {
+    background-color: var(--color-surface);
+  }
+  
+  .features-specs__header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto var(--spacing-2xl);
+  }
+  
+  .features-specs__title {
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .features-specs__subtitle {
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+  }
+  
+  .features-specs__content {
+    display: grid;
+    gap: var(--spacing-xl);
+  }
+  
+  @media screen and (min-width: 990px) {
+    .features-specs__content {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  .spec-card {
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+  }
+  
+  .spec-card__header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .spec-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+  }
+  
+  .spec-card__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  
+  .spec-card__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .spec-card__item {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .spec-card__item:last-child {
+    border-bottom: none;
+  }
+  
+  .spec-card__label {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+  
+  .spec-card__value {
+    color: var(--color-text-light);
+    text-align: right;
+  }
+  
+  .whats-included {
+    margin-top: var(--spacing-2xl);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+  }
+  
+  .whats-included__title {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+  }
+  
+  .whats-included__grid {
+    display: grid;
+    gap: var(--spacing-md);
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+  
+  .whats-included__item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-md);
+  }
+  
+  .whats-included__icon {
+    flex-shrink: 0;
+    color: var(--color-success);
+  }
+</style>
+
+<section class="features-specs section--large">
+  <div class="container">
+    <div class="features-specs__header">
+      <h2 class="features-specs__title">{{ section.settings.title }}</h2>
+      <p class="features-specs__subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+    
+    <div class="features-specs__content">
+      <div class="spec-card">
+        <div class="spec-card__header">
+          <div class="spec-card__icon">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </div>
+          <h3 class="spec-card__title">Print Specifications</h3>
+        </div>
+        <ul class="spec-card__list">
+          <li class="spec-card__item">
+            <span class="spec-card__label">Print Speed (Letter)</span>
+            <span class="spec-card__value">Up to 30 ppm</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">Print Resolution</span>
+            <span class="spec-card__value">1200 x 1200 dpi</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">First Page Out</span>
+            <span class="spec-card__value">As fast as 6.7 sec</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">Duplex Printing</span>
+            <span class="spec-card__value">Automatic (standard)</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">Monthly Duty Cycle</span>
+            <span class="spec-card__value">Up to 50,000 pages</span>
+          </li>
+        </ul>
+      </div>
+      
+      <div class="spec-card">
+        <div class="spec-card__header">
+          <div class="spec-card__icon">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <h3 class="spec-card__title">Copy & Scan</h3>
+        </div>
+        <ul class="spec-card__list">
+          <li class="spec-card__item">
+            <span class="spec-card__label">Copy Speed</span>
+            <span class="spec-card__value">Up to 30 cpm</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">Copy Resolution</span>
+            <span class="spec-card__value">Up to 600 x 600 dpi</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">Scan Resolution</span>
+            <span class="spec-card__value">Up to 1200 dpi</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">Scan to Email/USB</span>
+            <span class="spec-card__value">Yes</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">ADF Capacity</span>
+            <span class="spec-card__value">50 sheets</span>
+          </li>
+        </ul>
+      </div>
+      
+      <div class="spec-card">
+        <div class="spec-card__header">
+          <div class="spec-card__icon">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+            </svg>
+          </div>
+          <h3 class="spec-card__title">Connectivity</h3>
+        </div>
+        <ul class="spec-card__list">
+          <li class="spec-card__item">
+            <span class="spec-card__label">WiFi</span>
+            <span class="spec-card__value">802.11 b/g/n</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">Ethernet</span>
+            <span class="spec-card__value">10/100 Base-T</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">USB</span>
+            <span class="spec-card__value">Hi-Speed USB 2.0</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">Mobile Printing</span>
+            <span class="spec-card__value">HP Smart, AirPrint</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">Fax</span>
+            <span class="spec-card__value">33.6 kbps fax modem</span>
+          </li>
+        </ul>
+      </div>
+      
+      <div class="spec-card">
+        <div class="spec-card__header">
+          <div class="spec-card__icon">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path>
+            </svg>
+          </div>
+          <h3 class="spec-card__title">Paper Handling</h3>
+        </div>
+        <ul class="spec-card__list">
+          <li class="spec-card__item">
+            <span class="spec-card__label">Input Capacity</span>
+            <span class="spec-card__value">250 sheets</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">Output Capacity</span>
+            <span class="spec-card__value">100 sheets</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">Media Sizes</span>
+            <span class="spec-card__value">Letter, Legal, A4, A5</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">Media Types</span>
+            <span class="spec-card__value">Plain, Envelopes, Labels</span>
+          </li>
+          <li class="spec-card__item">
+            <span class="spec-card__label">Dimensions</span>
+            <span class="spec-card__value">16.5 x 15.9 x 13.5 in</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="whats-included">
+      <h3 class="whats-included__title">What's Included in the Box</h3>
+      <div class="whats-included__grid">
+        <div class="whats-included__item">
+          <svg class="icon whats-included__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>HP LaserJet Pro MFP 3301fdw Printer</span>
+        </div>
+        <div class="whats-included__item">
+          <svg class="icon whats-included__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>Pre-installed Black Toner Cartridge</span>
+        </div>
+        <div class="whats-included__item">
+          <svg class="icon whats-included__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>Power Cord & USB Cable</span>
+        </div>
+        <div class="whats-included__item">
+          <svg class="icon whats-included__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>Quick Start Guide & Documentation</span>
+        </div>
+        <div class="whats-included__item">
+          <svg class="icon whats-included__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>CD with Drivers & Software</span>
+        </div>
+        <div class="whats-included__item">
+          <svg class="icon whats-included__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>1-Year Certified Refurbished Warranty</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Features & Specifications",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Complete Technical Specifications"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Section subtitle",
+      "default": "Every detail you need to know about this professional all-in-one laser printer"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features & Specifications"
+    }
+  ]
+}
+{% endschema %}

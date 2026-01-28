@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Shopify theme directory (Liquid templates, not TypeScript)
+    "shopify-theme/**",
+    "*.tar.gz",
   ]),
 ]);
 

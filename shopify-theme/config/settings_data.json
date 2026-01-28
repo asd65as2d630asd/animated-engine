@@ -1,0 +1,75 @@
+{
+  "current": {
+    "color_primary": "#1e3a8a",
+    "color_primary_dark": "#1e40af",
+    "color_secondary": "#10b981",
+    "color_text": "#1f2937",
+    "color_text_light": "#6b7280",
+    "color_background": "#ffffff",
+    "color_surface": "#f9fafb",
+    "color_border": "#e5e7eb",
+    "type_header_font": "assistant_n4",
+    "type_body_font": "assistant_n4",
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "show_announcement": true,
+          "message": "🎉 Certified Refurbished • 1-Year Warranty • Free Shipping on Orders Over $200",
+          "show_icon": true,
+          "background_color": "#1e3a8a",
+          "text_color": "#ffffff"
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo_text": "Premium Refurbished",
+          "show_product_link": true,
+          "product_handle": "hp-laserjet-pro-mfp-3301fdw",
+          "show_about_link": true,
+          "show_warranty_link": true,
+          "show_faq_link": true
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "column_1_title": "About Us",
+          "column_1_text": "<p>We specialize in certified refurbished electronics, offering premium quality products at unbeatable prices.</p>",
+          "column_2_title": "Quick Links",
+          "link_1_text": "Shipping Policy",
+          "link_1_url": "/pages/shipping-policy",
+          "link_2_text": "Return Policy",
+          "link_2_url": "/pages/return-policy",
+          "link_3_text": "Privacy Policy",
+          "link_3_url": "/pages/privacy-policy",
+          "link_4_text": "Terms of Service",
+          "link_4_url": "/pages/terms-of-service",
+          "column_3_title": "Support",
+          "link_5_text": "Contact Us",
+          "link_5_url": "/pages/contact",
+          "link_6_text": "FAQ",
+          "link_6_url": "#faq",
+          "link_7_text": "Warranty Information",
+          "link_7_url": "#warranty",
+          "link_8_text": "Refurbished Process",
+          "link_8_url": "#about",
+          "show_payment_icons": true
+        }
+      }
+    }
+  },
+  "presets": {
+    "Default": {
+      "color_primary": "#1e3a8a",
+      "color_primary_dark": "#1e40af",
+      "color_secondary": "#10b981",
+      "color_text": "#1f2937",
+      "color_text_light": "#6b7280",
+      "color_background": "#ffffff",
+      "color_surface": "#f9fafb",
+      "color_border": "#e5e7eb"
+    }
+  }
+}

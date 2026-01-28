@@ -1,0 +1,302 @@
+{% comment %}
+  FAQ section with expandable accordion
+{% endcomment %}
+
+<style>
+  .faq {
+    background-color: var(--color-background);
+  }
+  
+  .faq__header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto var(--spacing-2xl);
+  }
+  
+  .faq__title {
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .faq__subtitle {
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+  }
+  
+  .faq__container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .accordion__item {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-md);
+    overflow: hidden;
+    transition: var(--transition-base);
+  }
+  
+  .accordion__item:hover {
+    box-shadow: var(--shadow-md);
+  }
+  
+  .accordion__item.active {
+    border-color: var(--color-primary);
+  }
+  
+  .accordion__trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background-color: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: var(--transition-base);
+  }
+  
+  .accordion__trigger:hover {
+    background-color: rgba(30, 58, 138, 0.05);
+  }
+  
+  .accordion__question {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0;
+  }
+  
+  .accordion__icon {
+    flex-shrink: 0;
+    color: var(--color-primary);
+    transition: transform 0.3s ease;
+  }
+  
+  .accordion__item.active .accordion__icon {
+    transform: rotate(180deg);
+  }
+  
+  .accordion__content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  
+  .accordion__answer {
+    padding: 0 var(--spacing-lg) var(--spacing-lg);
+    color: var(--color-text-light);
+    line-height: 1.7;
+  }
+  
+  .accordion__answer p {
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .accordion__answer p:last-child {
+    margin-bottom: 0;
+  }
+  
+  .accordion__answer strong {
+    color: var(--color-text);
+  }
+  
+  .faq__cta {
+    margin-top: var(--spacing-2xl);
+    text-align: center;
+    padding: var(--spacing-xl);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  
+  .faq__cta-title {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .faq__cta-text {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+  }
+</style>
+
+<section id="faq" class="faq section--large">
+  <div class="container">
+    <div class="faq__header">
+      <h2 class="faq__title">{{ section.settings.title }}</h2>
+      <p class="faq__subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+    
+    <div class="faq__container">
+      <accordion-element single>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <h3 class="accordion__question">What does "certified refurbished" mean?</h3>
+            <svg class="icon accordion__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion__content">
+            <div class="accordion__answer">
+              <p><strong>Certified refurbished means this printer has been:</strong></p>
+              <p>• Professionally inspected by trained technicians to meet stringent quality standards</p>
+              <p>• Thoroughly tested to ensure all functions work like new</p>
+              <p>• Cleaned and restored to excellent working condition</p>
+              <p>• Repackaged with all necessary accessories and documentation</p>
+              <p>• Backed by a comprehensive 1-year warranty</p>
+              <p>You get the same performance as a brand-new unit at a fraction of the cost. Minor cosmetic imperfections may be present, but they don't affect functionality.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <h3 class="accordion__question">What's included with the warranty?</h3>
+            <svg class="icon accordion__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion__content">
+            <div class="accordion__answer">
+              <p><strong>Our 1-year warranty covers:</strong></p>
+              <p>• All parts and components</p>
+              <p>• Labor for any repairs</p>
+              <p>• Free technical support via phone and email</p>
+              <p>• Hassle-free replacement if the printer can't be repaired</p>
+              <p>• No hidden fees or deductibles</p>
+              <p>The warranty begins on your purchase date and protects you from any manufacturing defects or functional issues. Normal wear and tear and accidental damage are not covered.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <h3 class="accordion__question">What condition is the printer in?</h3>
+            <svg class="icon accordion__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion__content">
+            <div class="accordion__answer">
+              <p><strong>Functional Condition:</strong> Excellent - works like new with all features fully operational.</p>
+              <p><strong>Cosmetic Condition:</strong> Very good to excellent. May have minor signs of previous use such as:</p>
+              <p>• Light surface scratches that don't affect functionality</p>
+              <p>• Minimal scuffs on the exterior</p>
+              <p>• Slight discoloration from normal wear</p>
+              <p>All units are professionally cleaned inside and out. The printer will look and perform great, though it may show minor cosmetic wear that doesn't impact its performance or reliability.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <h3 class="accordion__question">Can I return it if I'm not satisfied?</h3>
+            <svg class="icon accordion__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion__content">
+            <div class="accordion__answer">
+              <p><strong>Absolutely! We offer a 30-day money-back guarantee.</strong></p>
+              <p>If you're not completely satisfied with your purchase for any reason, you can return it within 30 days of delivery for a full refund - no questions asked.</p>
+              <p><strong>Return Process:</strong></p>
+              <p>1. Contact our support team to initiate the return</p>
+              <p>2. Pack the printer securely in its original packaging</p>
+              <p>3. Ship it back using the prepaid return label we provide</p>
+              <p>4. Receive your full refund once we receive the return</p>
+              <p>The product must be in its original condition with all accessories included. We'll even cover return shipping costs!</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <h3 class="accordion__question">How long does shipping take?</h3>
+            <svg class="icon accordion__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion__content">
+            <div class="accordion__answer">
+              <p><strong>Standard Shipping:</strong> 5-7 business days (FREE on orders over $200)</p>
+              <p><strong>Expedited Shipping:</strong> 2-3 business days (available at checkout)</p>
+              <p><strong>Express Shipping:</strong> 1-2 business days (available at checkout)</p>
+              <p>Orders are typically processed and shipped within 1 business day. You'll receive a tracking number via email as soon as your order ships so you can monitor its progress.</p>
+              <p>Note: Delivery times may vary based on your location and external factors like weather or holidays.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <h3 class="accordion__question">Does it come with toner?</h3>
+            <svg class="icon accordion__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion__content">
+            <div class="accordion__answer">
+              <p><strong>Yes!</strong> The printer includes a starter black toner cartridge that's already installed and ready to use.</p>
+              <p>The starter cartridge contains enough toner to print approximately 700-1,000 pages, which is perfect for getting started and testing all the printer's features.</p>
+              <p>When you need to replace it, HP 48A (CF248A) standard yield toner cartridges (1,000 pages) or 48X (CF248X) high yield cartridges (6,000 pages) are readily available from most office supply retailers or online.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <h3 class="accordion__question">Is this compatible with Mac and PC?</h3>
+            <svg class="icon accordion__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion__content">
+            <div class="accordion__answer">
+              <p><strong>Yes, it's fully compatible with both!</strong></p>
+              <p><strong>Supported Operating Systems:</strong></p>
+              <p>• Windows 10, 11 (32-bit and 64-bit)</p>
+              <p>• macOS 10.14 (Mojave) and later</p>
+              <p>• Linux (various distributions)</p>
+              <p>• Mobile: iOS, Android, Chrome OS</p>
+              <p>The printer works seamlessly with HP's free HP Smart app for easy setup, printing, and scanning from your computer or mobile device. Drivers and software are included on the CD, or you can download the latest versions from HP's website.</p>
+            </div>
+          </div>
+        </div>
+      </accordion-element>
+      
+      <div class="faq__cta">
+        <h3 class="faq__cta-title">Still have questions?</h3>
+        <p class="faq__cta-text">Our customer support team is here to help!</p>
+        <a href="/pages/contact" class="button button--primary">Contact Support</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Section subtitle",
+      "default": "Everything you need to know about buying refurbished"
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Section"
+    }
+  ]
+}
+{% endschema %}

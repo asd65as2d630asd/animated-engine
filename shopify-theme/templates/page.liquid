@@ -1,0 +1,56 @@
+{% comment %}
+  Page template for static pages
+{% endcomment %}
+
+<style>
+  .page-content {
+    padding: var(--spacing-2xl) 0;
+  }
+  
+  .page-content__inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .page-content__title {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+  }
+  
+  .page-content__body {
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+  
+  .page-content__body h2 {
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .page-content__body h3 {
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .page-content__body ul,
+  .page-content__body ol {
+    margin-bottom: var(--spacing-md);
+    padding-left: var(--spacing-lg);
+  }
+  
+  .page-content__body li {
+    margin-bottom: var(--spacing-xs);
+  }
+</style>
+
+<div class="page-content">
+  <div class="container">
+    <div class="page-content__inner">
+      <h1 class="page-content__title">{{ page.title }}</h1>
+      <div class="page-content__body">
+        {{ page.content }}
+      </div>
+    </div>
+  </div>
+</div>
